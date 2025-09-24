@@ -1,7 +1,3 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
-# React + Vite
-=======
 # MindFlux.io 🚀
 >>>>>>> 088242ef6733aabd174e12238955e1cc72e1a37a
 
