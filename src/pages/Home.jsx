@@ -148,12 +148,19 @@ const QuestionCard = ({ question, onAnswer }) => {
     if (isAnswered) return;
     setSelectedAnswer(answer);
     setIsAnswered(true);
-    onAnswer(answer === question.correctAnswer);
+    
+    // Corrected logic: compare the selected option's label to the correct answer label.
+    const selectedLabel = answer.charAt(0);
+    onAnswer(selectedLabel === question.correctAnswer);
   };
 
   const getButtonClass = (answer) => {
     if (!isAnswered) return 'btn btn-answer';
-    if (answer === question.correctAnswer) return 'btn btn-answer btn-correct';
+
+    // Corrected logic: compare the answer's label to the correct answer label.
+    const answerLabel = answer.charAt(0);
+    if (answerLabel === question.correctAnswer) return 'btn btn-answer btn-correct';
+
     if (answer === selectedAnswer) return 'btn btn-answer btn-incorrect';
     return 'btn btn-answer btn-disabled';
   };
@@ -176,9 +183,9 @@ const QuestionCard = ({ question, onAnswer }) => {
     </div>
   );
 };
-
 const QuizInterface = ({ questions, onComplete }) => {
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+  const [score, setScore] = useState(0);
   const { addXp, addBadge } = useGameification();
   const totalQuestions = questions.length;
 
@@ -186,13 +193,17 @@ const QuizInterface = ({ questions, onComplete }) => {
     if (isCorrect) {
       addXp(100);
       addBadge('Correct Answerer');
+      setScore(prevScore => prevScore + 1);
+    } else {
+      addXp(20);
     }
 
     setTimeout(() => {
       if (currentQuestionIndex < totalQuestions - 1) {
         setCurrentQuestionIndex(currentQuestionIndex + 1);
       } else {
-        onComplete();
+        addXp(500);
+        onComplete(score + (isCorrect ? 1 : 0));
         addBadge('Quiz Master');
       }
     }, 1000);
@@ -208,9 +219,22 @@ const QuizInterface = ({ questions, onComplete }) => {
         />
       </div>
       <QuestionCard
+        key={currentQuestionIndex}
         question={questions[currentQuestionIndex]}
         onAnswer={handleAnswer}
       />
+    </div>
+  );
+};
+
+const ResultsInterface = ({ score, total, onNewSession }) => {
+  return (
+    <div className="results-interface">
+      <h2 className="results-title">Quiz Complete! 🎉</h2>
+      <p className="results-text">You scored {score} out of {total}!</p>
+      <button onClick={onNewSession} className="btn btn-primary">
+        Start a New Session
+      </button>
     </div>
   );
 };
@@ -376,7 +400,7 @@ const App = () => {
   const [flashcards, setFlashcards] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [interactiveMode, setInteractiveMode] = useState('quiz');
-
+  const [results, setResults] = useState(null); 
   const handleTransmute = async (text) => {
   setIsLoading(true);
 
@@ -418,6 +442,8 @@ const App = () => {
       variant: "success",
     });
     setCurrentView('input');
+    setResults({ correct: 0, total: 0 }); // Initialize results
+    setCurrentView('results'); // Change view to 'results'
   };
 
   const handleReset = () => {
@@ -481,18 +507,26 @@ const App = () => {
                   isLoading={isLoading}
                 />
               )}
-
               {currentView === 'quiz' && questions.length > 0 && (
                 <QuizInterface
                   questions={questions}
-                  onComplete={handleComplete}
+                  onComplete={(finalScore) => {
+                    setResults({ correct: finalScore, total: questions.length });
+                    setCurrentView('results');
+                  }}
                 />
               )}
-
               {currentView === 'flashcards' && flashcards.length > 0 && (
                 <FlashcardInterface
                   flashcards={flashcards}
                   onComplete={handleComplete}
+                />
+              )}
+              {currentView === 'results' && results && (
+                <ResultsInterface
+                  score={results.correct}
+                  total={results.total}
+                  onNewSession={handleReset}
                 />
               )}
             </div>

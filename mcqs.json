@@ -1,0 +1,54 @@
+{
+    "questions": [
+        {
+            "questionText": "What is the primary function of MindFlux.io?",
+            "answers": [
+                "A. To create interactive games for students.",
+                "B. To help students manage their time effectively.",
+                "C. To transform passive study notes into interactive learning sessions.",
+                "D. To provide online tutoring services."
+            ],
+            "correctAnswer": "C"
+        },
+        {
+            "questionText": "Which technology is NOT used in the development of MindFlux.io?",
+            "answers": [
+                "A. Node.js",
+                "B. React",
+                "C. Gemini AI",
+                "D. Python"
+            ],
+            "correctAnswer": "D"
+        },
+        {
+            "questionText": "How does MindFlux.io encourage consistent engagement from its users?",
+            "answers": [
+                "A. By offering financial rewards.",
+                "B. By implementing a gamification system with XP, badges, and streaks.",
+                "C. By providing personalized tutoring sessions.",
+                "D. By restricting access to certain features."
+            ],
+            "correctAnswer": "B"
+        },
+        {
+            "questionText": "What is one of the key benefits of MindFlux.io's AI-powered features?",
+            "answers": [
+                "A.  Generating lengthy, detailed summaries of study materials.",
+                "B.  Automatically creating highly complex research papers.",
+                "C.  Focusing student attention on the most important concepts without manual review.",
+                "D.  Translating study materials into multiple languages."
+            ],
+            "correctAnswer": "C"
+        },
+        {
+            "questionText": "What frontend technologies power the user interface of MindFlux.io?",
+            "answers": [
+                "A. Angular and Webpack",
+                "B. Vue.js and Parcel",
+                "C. React and Vite",
+                "D.  Svelte and Rollup"
+            ],
+            "correctAnswer": ""
+        }
+    ]
+}
