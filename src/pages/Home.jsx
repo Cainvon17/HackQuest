@@ -378,46 +378,38 @@ const App = () => {
   const [interactiveMode, setInteractiveMode] = useState('quiz');
 
   const handleTransmute = async (text) => {
-    setIsLoading(true);
-    
-    try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      const cleanedText = TextParser.cleanText(text);
-      const keyTerms = TextParser.extractKeyTerms(cleanedText);
-      
-      if (keyTerms.length === 0) {
-        toast({
-          title: "No key terms found",
-          description: "Try using text with more technical terms or proper nouns.",
-          variant: "error",
-        });
-        return;
-      }
+  setIsLoading(true);
 
-      const generatedQuestions = TextParser.generateQuiz(cleanedText, keyTerms);
-      const generatedFlashcards = TextParser.generateFlashcards(cleanedText, keyTerms);
-      
-      setQuestions(generatedQuestions);
-      setFlashcards(generatedFlashcards);
-      setCurrentView(interactiveMode);
-      
-      toast({
-        title: "Knowledge transmuted successfully!",
-        description: `Generated ${generatedQuestions.length} questions and ${generatedFlashcards.length} flashcards`,
-        variant: "success",
-      });
-        
-    } catch (error) {
-      toast({
-        title: "Transmutation failed",
-        description: "Something went wrong. Please try again.",
-        variant: "error",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  try {
+    const res = await fetch("http://localhost:5000/api/transmute", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+
+    const data = await res.json();
+
+    // Suppose backend sends { questions, flashcards }
+    setQuestions(data.questions);
+    setFlashcards(data.flashcards);
+    setCurrentView(interactiveMode);
+
+    toast({
+      title: "Knowledge transmuted successfully!",
+      description: `Generated ${data.questions.length} questions and ${data.flashcards.length} flashcards`,
+      variant: "success",
+    });
+  } catch (error) {
+    toast({
+      title: "Transmutation failed",
+      description: "Something went wrong. Please try again.",
+      variant: "error",
+    });
+  } finally {
+    setIsLoading(false);
+  }
+};
+
 
   const handleComplete = () => {
     toast({
