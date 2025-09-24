@@ -1,16 +1,38 @@
-# React + Vite
+# MindFlux.io 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## 🎯 Objective
+MindFlux.io is a web app that helps students **learn smarter**.  
+- Paste your study notes as text.  
+- Get **summaries** of key points.  
+- Automatically generate **MCQ quizzes**.  
+- Track **XP, points, and streaks** for gamified learning.  
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Features
+- **📝 Notes Input:** Simple text box for notes.  
+- **📑 Summarization:** Extracts main concepts.  
+- **❓ Quiz Generation:** Auto MCQs from summaries.  
+- **🏆 Gamification:** XP, points, and streaks.  
+- **📊 Dashboard:** Track your progress visually.  
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠 Tech Stack
 
-## Expanding the ESLint configuration
+**Frontend:** HTML, CSS, JavaScript, React, Vite  
+**Backend:** Node.js, Gemini AI  
+**Version Control:** Git, GitHub  
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🔄 Workflow
+Notes Input 📝 → Summarization 📑 → Quiz Generation ❓ → Gamification 🏆
+
+
+
+## 👥 Team
+- Raghavan  – Frontend & Gamification  
+- SreeBala, Ilyas – Backend & Quiz Generation  
+- Rohith, Sujith – Notes Summarization & UI/UX  
+
