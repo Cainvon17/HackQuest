@@ -1,5 +1,4 @@
 # MindFlux.io 🚀
->>>>>>> 088242ef6733aabd174e12238955e1cc72e1a37a
 
 ## 🎯 Objective
 MindFlux.io is a web app that helps students **learn smarter**.  
